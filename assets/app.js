@@ -943,7 +943,7 @@ function awaken(x,y,r,amount,drag=false){
  if(fresh){
   if(menu[index].group===3)burstSky(sx/fresh,sy/fresh,fresh)
   playSound(level===2?(fresh>=3?'crush':'chip'):(fresh>5?'crack':'crunch'),fresh>4?.76:.54,level===2?78:135)
-  vibration(level===2?(fresh>4?[28,18,22]:[16,14,12]):level===1?(fresh>4?30:15):(fresh>4?18:10))
+  vibration(level===2?(fresh>4?[65,25,55]:[48,22,42]):level===1?(fresh>4?68:45):(fresh>4?45:32))
   if(!done.has(index)){done.add(index);persist();received()}
   if(!tipChanged){tipChanged=1;hint()}
  }else if(dents&&!drag)playSound('chip',.45,154)
@@ -957,7 +957,7 @@ function pop(x,y,r){
  }
  if(n){
   if(menu[index].group===3)burstSky(sx/n,sy/n,n,true)
-  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(level===2?[12,12,9]:level===1?12:8)
+  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(level===2?[42,18,35]:level===1?38:28)
  }
  return n
 }
@@ -3609,7 +3609,17 @@ function playSound(key,vol=.72,wait=0){
  }
  htmlPlay(key,vol,rate)
 }
-function vibration(time){if(vibrating&&navigator.vibrate)try{navigator.vibrate(time)}catch{}}
+let vibUntil=0
+function vibration(time){
+ if(!vibrating||!navigator.vibrate)return
+ const now=performance.now()
+ const total=Array.isArray(time)?time.reduce((a,b)=>a+b,0):time
+ // 避免连按时新触发的短震动打断正在进行的强震动
+ if(now<vibUntil&&total<60)return
+ try{
+  if(navigator.vibrate(time))vibUntil=now+Math.min(total,220)
+ }catch{}
+}
 function button(id,fn,sfx='click'){
  $(id).onclick=()=>{audioStart();fn();if(sfx)playSound(sfx)}
 }
@@ -3693,7 +3703,7 @@ button('sound',()=>{
 button('vibrate',()=>{
  if(!navigator.vibrate){notify('当前浏览器不支持震动');return}
  vibrating=!vibrating
- if(vibrating){try{if(!navigator.vibrate(30)){vibrating=false;notify('设备未允许震动')}}catch{vibrating=false;notify('当前设备不支持震动')}}
+ if(vibrating){try{if(!navigator.vibrate(55)){vibrating=false;notify('设备未允许震动')}}catch{vibrating=false;notify('当前设备不支持震动')}}
  persist();controls();notify(vibrating?'震动已开启':'震动已关闭')
 })
 button('heart',()=>{
