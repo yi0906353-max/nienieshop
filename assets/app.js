@@ -3477,12 +3477,18 @@ function selectURL(){
  el.focus();el.select();el.setSelectionRange(0,el.value.length)
 }
 async function copyInvite(){
+ const url=$('shareLink').value
+ const text='试试《捏捏小铺》的「'+menu[index].name+'」✨ 点链接直接玩：\n'+url+'\n（提示未备案还没通过，得要一两星期，点「继续访问」就能直接玩）'
  let ok=false
- try{await navigator.clipboard.writeText($('shareLink').value);ok=true}catch{
-  try{selectURL();ok=document.execCommand('copy')}catch{}
+ try{await navigator.clipboard.writeText(text);ok=true}catch{
+  try{
+   const ta=document.createElement('textarea')
+   ta.value=text;ta.style.cssText='position:fixed;opacity:0'
+   document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()
+  }catch{}
  }
  if(!ok)selectURL()
- $('shareNote').textContent=ok?'链接已复制，可以粘贴给好友了':'请长按上面的链接，选择复制'
+ $('shareNote').textContent=ok?'已复制链接和微信提示，直接粘贴给好友吧！':'请长按上面的链接，选择复制'
 }
 $('shareBtn').onclick=sendToFriends
 $('sendNative').onclick=sendToFriends
