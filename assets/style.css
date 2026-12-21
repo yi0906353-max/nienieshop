@@ -291,8 +291,8 @@ h2 svg{width:1.25em;height:1.25em}
 #qr{display:block;width:min(54vw,195px);height:auto;aspect-ratio:1;image-rendering:pixelated;border:1px solid #efd5af;border-radius:14px;background:white}
 #shareLink{display:block;background:#f9eaca;border:0;border-radius:12px;width:100%;padding:10px;color:#75432c;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;cursor:text;font-size:16px;word-break:break-all}
 #shareNote{margin:0;line-height:1.45;color:#75432c;font-size:14px;white-space:normal}
-.inviteActions{display:flex;width:100%;gap:12px}
-.inviteActions button{min-height:46px;flex:1;border-width:2px}
+.inviteActions{display:flex;width:100%;gap:10px}
+.inviteActions button,.inviteActions a{min-height:46px;flex:1;border-width:2px;text-decoration:none;display:flex;align-items:center;justify-content:center;color:inherit;font:inherit;white-space:nowrap}
 @media(max-height:600px) and (min-width:550px){
  .inviteCard{width:510px;display:grid;grid-template-columns:180px 1fr;gap:10px;padding:18px}
  #qr{grid-column:1;grid-row:1/5;width:175px}
