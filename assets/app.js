@@ -3442,14 +3442,14 @@ function drawCode(c,url){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))g.fillRect((j+4)*pitch,(i+4)*pitch,pitch,pitch)
 }
 function payload(){
- return {title:'捏捏小铺 · '+menu[index].name,text:'一起捏「'+menu[index].name+'」，听听脆壳碎开的声音！微信打开如果提示未备案，还没通过得要一两星期，点「继续访问」就能直接玩～',url:gameLink(index,level,bag)}
+ return {title:'捏捏小铺 · '+menu[index].name,text:'一起捏「'+menu[index].name+'」，听听脆壳碎开的声音！微信打开如果提示未备案，还没通过得要一两个星期，点「继续访问」就能直接玩～',url:gameLink(index,level,bag)}
 }
 function closeShare(){
  $('invite').hidden=true
  document.querySelector('.bench').inert=false
  $('shareBtn').focus({preventScroll:true})
 }
-function showOptions(note='扫码或复制链接发给好友（微信若提示未备案，还没通过得要一两星期，点「继续访问」即可）'){
+function showOptions(note='扫码或复制链接发给好友（微信若提示未备案，还没通过得要一两个星期，点「继续访问」即可）'){
  const d=payload()
  $('shareToy').textContent=menu[index].name+' · '+shellNames[level]
  $('shareArt').src=stickers[index]
@@ -3478,7 +3478,7 @@ function selectURL(){
 }
 async function copyInvite(){
  const url=$('shareLink').value
- const text='试试《捏捏小铺》的「'+menu[index].name+'」✨ 点链接直接玩：\n'+url+'\n（提示未备案还没通过，得要一两星期，点「继续访问」就能直接玩）'
+ const text='试试《捏捏小铺》的「'+menu[index].name+'」✨ 点链接直接玩：\n'+url+'\n（提示未备案还没通过，得要一两个星期，点「继续访问」就能直接玩）'
  let ok=false
  try{await navigator.clipboard.writeText(text);ok=true}catch{
   try{
