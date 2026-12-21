@@ -943,7 +943,7 @@ function awaken(x,y,r,amount,drag=false){
  if(fresh){
   if(menu[index].group===3)burstSky(sx/fresh,sy/fresh,fresh)
   playSound(level===2?(fresh>=3?'crush':'chip'):(fresh>5?'crack':'crunch'),fresh>4?.76:.54,level===2?78:135)
-  vibration(fresh>4?27:13)
+  vibration(level===2?(fresh>4?[28,18,22]:[16,14,12]):level===1?(fresh>4?30:15):(fresh>4?18:10))
   if(!done.has(index)){done.add(index);persist();received()}
   if(!tipChanged){tipChanged=1;hint()}
  }else if(dents&&!drag)playSound('chip',.45,154)
@@ -957,7 +957,7 @@ function pop(x,y,r){
  }
  if(n){
   if(menu[index].group===3)burstSky(sx/n,sy/n,n,true)
-  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(11)
+  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(level===2?[12,12,9]:level===1?12:8)
  }
  return n
 }
