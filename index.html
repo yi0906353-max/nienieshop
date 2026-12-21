@@ -16,6 +16,7 @@
 <symbol id="wrap" viewBox="0 0 36 36"><path d="M5 4h26l-1.5 10 1.5 18H5L7 14Z" fill="#9adfdf"/><path d="M6 9h24M6 28h23"/><path d="M18 23c-10-6-3-12 0-7 4-5 10 2 0 7" fill="#fff8e4" stroke-width="1.9"/><path d="M9 15l1-3M9 19v-1" stroke-width="2" stroke="white"/></symbol>
 <symbol id="thick" viewBox="0 0 36 36"><path d="m3 22 15-7 15 7-15 9z" fill="#f3a05d"/><path d="m3 16 15-8 15 8-15 9z" fill="#fff0b5"/><path d="m3 11 15-8 15 8-15 9z" fill="#ffcb4c"/><path d="m11 11 6-3" stroke="#fff9dc" stroke-width="2.7"/></symbol>
 <symbol id="snap" viewBox="0 0 36 36"><path d="m17 6-5-2-8 8v12l7 5 5-10-4-3zm5 4-5 8 4 2-6 10 7 2 10-10V10l-6-2z" fill="#f9aa58"/><path d="m22 5 2-3M7 17v-2l4-4" stroke-width="2"/><path d="m26 14-1 6" stroke="#fff6bb"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 36 36"><path d="M10 18 26 8M10 18l16 10" stroke-width="3.5"/><circle cx="9" cy="18" r="5.7" fill="#97dfc2"/><circle cx="26" cy="8" r="5.7" fill="#a9b5ff"/><circle cx="26" cy="28" r="5.7" fill="#ffbc5e"/><path d="M7 17l1-1M24 7l1-1M24 27l1-1" stroke="#fff4e0" stroke-width="2.1"/></symbol>
 <symbol id="love" viewBox="0 0 36 36"><path d="M18 31C14 27 3 21 3 13a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 8-10 14-15 18Z" fill="currentColor"/><path d="M8 13q.4-3 3-3.5" stroke="white" stroke-width="2.7"/></symbol>
 <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 1.6 8.1" stroke-width="2.75"/></symbol>
 <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" stroke-width="3"/></symbol>
@@ -49,6 +50,7 @@
 <div class="tools">
 <button id="bagBtn"><i><svg viewBox="0 0 36 36"><use href="#wrap"/><path d="M5 30 31 5" stroke="#f1503e" stroke-width="3.8" class="slash"/></svg></i><span>去袋</span></button>
 <button id="depth"><i><svg><use href="#thick"/></svg></i><span>厚壳</span></button>
+<button id="shareBtn" aria-label="分享给好友"><i><svg><use href="#shareIcon"/></svg></i><span>分享</span></button>
 <button id="heart"><i><svg><use href="#love"/></svg></i><span>收藏</span></button>
 </div>
 <div class="bar"><button class="key" id="again"><svg><use href="#reset"/></svg>重捏</button><button class="key primary" id="next"><img alt="" id="nextPic">下一个<svg><use href="#go"/></svg></button></div>
@@ -68,6 +70,16 @@
 </div>
 </section>
 </div>
+<div id="invite" class="veil" hidden>
+<section class="inviteCard" role="dialog" aria-modal="true" aria-labelledby="shareToy">
+<button id="dismiss" class="key" aria-label="关闭分享">×</button>
+<img alt="" id="shareArt">
+<h2 id="shareToy"></h2>
+<canvas id="qr" aria-label="同款游戏二维码"></canvas>
+<input readonly id="shareLink" aria-label="好友游戏链接">
+<p id="shareNote" role="status"></p>
+<div class="inviteActions"><button id="copyLink" class="key">复制链接</button><button id="sendNative" class="key primary">发给好友</button></div>
+</section></div>
 <div hidden><img class="texture" id="ibag" src="./assets/bag.webp" alt=""><img class="texture" id="ifoods" src="./assets/foods.webp" alt=""><img class="texture" id="iatlas84" src="./assets/atlas84.webp" alt=""><img class="texture" id="iatlas9b" src="./assets/atlas9b.webp" alt=""><img class="texture" id="iarils" src="./assets/arils.webp" alt=""></div>
 <script src="./assets/app.js"></script>
 </body></html>
