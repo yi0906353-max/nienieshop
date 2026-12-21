@@ -3495,7 +3495,7 @@ if(!['sky','knead'].includes(saved.edition)){
  for(const key of ['likes','done'])saved[key]=(saved[key]||[]).filter(i=>menu[i]&&menu[i].group!==3)
 }
 if(saved.edition!=='knead')for(const key of ['likes','done'])saved[key]=(saved[key]||[]).filter(i=>i!==1)
-let index=0,level=1,bag=true,sound=saved.sound!==false,vibrating=!!saved.vibration,group=0,toast,ac,bus
+let index=0,level=1,bag=true,sound=saved.sound!==false,vibrating=saved.vibration!==false,group=0,toast,ac,bus
 const likes=new Set(saved.likes||[]),done=new Set(saved.done||[]),bank={},times={}
 function persist(){
  try{localStorage.setItem('bag39.v1',JSON.stringify({edition:"knead",likes:[...likes],done:[...done],sound,vibration:vibrating}))}catch{}
