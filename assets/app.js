@@ -943,7 +943,7 @@ function awaken(x,y,r,amount,drag=false){
  if(fresh){
   if(menu[index].group===3)burstSky(sx/fresh,sy/fresh,fresh)
   playSound(level===2?(fresh>=3?'crush':'chip'):(fresh>5?'crack':'crunch'),fresh>4?.76:.54,level===2?78:135)
-  vibration(level===2?(fresh>4?[65,25,55]:[48,22,42]):level===1?(fresh>4?68:45):(fresh>4?45:32))
+  vibration(level===2?(fresh>4?[90,22,80]:[65,20,58]):level===1?(fresh>4?95:65):(fresh>4?65:45),fresh>4?120:90)
   if(!done.has(index)){done.add(index);persist();received()}
   if(!tipChanged){tipChanged=1;hint()}
  }else if(dents&&!drag)playSound('chip',.45,154)
@@ -957,7 +957,7 @@ function pop(x,y,r){
  }
  if(n){
   if(menu[index].group===3)burstSky(sx/n,sy/n,n,true)
-  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(level===2?[42,18,35]:level===1?38:28)
+  popTime=now;playSound(n>1?'crunch':'chip',.74,104);vibration(level===2?[55,18,50]:level===1?55:40,80)
  }
  return n
 }
@@ -995,6 +995,7 @@ function drag(id,[x,y]){
  }
  if(!pops&&!fresh&&d>2){
   if(performance.now()-popTime>155)playSound(rubbed?'knead':bag?'rub':'click',clamp(d/40,.22,.51),190)
+  if(rubbed||!cracked)vibration(level===2?50:level===1?40:30,20)
  }
  p.x=x;p.y=y;p.travel+=d;p.at=performance.now()
  wake()
@@ -1107,6 +1108,7 @@ function tick(now){
    const r=50+Math.min(time*.06,80)
    awaken(p.x,p.y,r,dt*.106)
    if(time>185&&spread(p.x,p.y,0,0,dt*.021)&&time>375)playSound('knead',.22,245)
+   if(time>120&&(!cracked||spread(p.x,p.y,0,0,0)))vibration(level===2?48:level===1?38:28,15)
    if(time<910)pull(p.x,p.y,0,0,dt*.009)
    if(time>545)pop(p.x,p.y,12)
   }
@@ -3609,15 +3611,19 @@ function playSound(key,vol=.72,wait=0){
  }
  htmlPlay(key,vol,rate)
 }
-let vibUntil=0
-function vibration(time){
+let vibUntil=0,vibStrength=0
+function vibration(time,strength=0){
  if(!vibrating||!navigator.vibrate)return
  const now=performance.now()
  const total=Array.isArray(time)?time.reduce((a,b)=>a+b,0):time
- // 避免连按时新触发的短震动打断正在进行的强震动
- if(now<vibUntil&&total<60)return
+ const prio=strength||total
+ // 防止连按或拖滑时的轻震动打断正在执行的强碎壳震动；更强的碎裂可立即覆盖轻震
+ if(now<vibUntil&&prio<=vibStrength)return
  try{
-  if(navigator.vibrate(time))vibUntil=now+Math.min(total,220)
+  if(navigator.vibrate(time)){
+   vibUntil=now+Math.min(total,260)
+   vibStrength=prio
+  }
  }catch{}
 }
 function button(id,fn,sfx='click'){
